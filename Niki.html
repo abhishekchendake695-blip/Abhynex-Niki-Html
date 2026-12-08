@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhynex Niki</title>
+<meta name="claude:search" content="Abhynex Niki, a web page cheat sheet with tap-to-copy HTML, CSS and JavaScript snippets, fonts, colours, icons, ready website sections, SEO and PWA code, regex and git commands. Includes a live code editor and maker tools for buttons, gradients, shadows, animation, glass, flexbox and grid. Light and pure-black AMOLED themes, Marathi-Hinglish labels.">
+<script>try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block">
+<style>
+:root{--bg:#000;--card:#0b0b0e;--ink:#f2f2f6;--mute:#9a9aaa;--line:#23232b;--accent:#a78bfa;--on:#000;--mono:ui-monospace,Menlo,Consolas,monospace;--paper:#fff;--paper-ink:#141a2e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:960px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.3rem;margin:34px 0 4px}h3{font-size:.95rem;margin:16px 0 8px;color:var(--accent)}
+p{margin:0 0 8px;color:var(--mute)}section{scroll-margin-top:120px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%}
+#q{width:100%}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+nav button,.act{white-space:nowrap;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.act{background:var(--accent);color:var(--on);border-color:var(--accent);border-radius:8px;padding:8px 14px}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w,200px)),1fr))}
+.cell{position:relative;min-width:0;display:flex}
+.item{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 38px 10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.item:hover{border-color:var(--accent)}
+.item code{max-height:150px;overflow:hidden}
+.star{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:none;color:var(--accent);font-size:1.15rem;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.big{font-size:1.4rem}.small{font-size:.8rem;color:var(--mute)}
+code{font-family:var(--mono);font-size:.78rem;white-space:pre-wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--on);z-index:20}
+#toast textarea{display:block;width:80vw;height:100px;margin-top:8px}
+.tools{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.tool{min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tool h3{margin:0}
+.stage{min-height:120px;display:grid;place-items:center;overflow:auto;padding:16px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--paper-ink)}
+.stage.tall{height:230px}
+.fields{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.fields label{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--mute)}
+.fields input,.fields select{width:100%;padding:6px 8px}
+.fields input[type=range]{padding:0;border:0;background:none;height:32px}
+.fields input[type=color]{padding:2px;height:36px}
+.demo{width:100px;height:70px;border-radius:10px;background:var(--accent)}
+.block{min-width:44px;min-height:36px;display:grid;place-items:center;padding:4px 12px;border-radius:6px;background:var(--accent);color:var(--on)}
+.out{display:block;padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.ta{width:100%;height:110px;font:12px var(--mono)}
+
+:root[data-theme="light"]{--bg:#f4f6fb;--card:#fff;--ink:#141a2e;--mute:#5a6280;--line:#dce0ee;--accent:#4f46e5;--on:#fff;color-scheme:light}
+[hidden]{display:none!important}
+.top{display:flex;gap:8px;align-items:center}
+.top #q{flex:1;min-width:0}
+.top .act{padding:10px 14px;font-size:1rem;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:6px 0 4px;max-height:60vh;overflow-x:hidden;overflow-y:auto}
+nav button{text-align:left;white-space:normal;border-radius:10px;padding:10px 12px}
+nav button:hover{border-color:var(--accent)}
+.wide{grid-column:1/-1}
+.sw{height:44px;border-radius:6px;border:1px solid var(--line)}
+.material-symbols-outlined{font-size:32px;overflow:hidden;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.chips .act{background:var(--bg);color:var(--ink);border-color:var(--line);font:.8rem var(--mono);padding:7px 10px}
+#editor{width:100%;height:260px;resize:vertical;font:13px/1.5 var(--mono)}
+iframe{width:100%;height:320px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+:root{--r:14px;--shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(20,26,46,.07);--grad:linear-gradient(135deg,#7c3aed,#2563eb 55%,#06b6d4)}
+:root[data-theme="dark"]{--shadow:none}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+.wrap{max-width:1040px}
+.bar{padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.logo{flex:none;width:42px;height:42px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font:800 .95rem system-ui;letter-spacing:.02em}
+.top input{border-radius:12px;padding:11px 14px}
+.act{border-radius:12px;font-weight:600}
+.hero{padding:40px 0 20px}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:.8rem;color:var(--mute)}
+.hero h1{font-size:clamp(2.3rem,8vw,3.8rem);line-height:1.05;margin:14px 0 10px;font-weight:800;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:60ch;font-size:1.05rem;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{min-width:110px;padding:12px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.5rem;line-height:1.1}
+.stat span{font-size:.8rem;color:var(--mute)}
+section{margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);scroll-margin-top:96px}
+section>h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:1.3rem;font-weight:700}
+.sico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-size:1.05rem}
+h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:700;margin:20px 0 8px}
+.item{background:var(--bg);border-radius:12px;transition:border-color .15s,transform .15s}
+.item:hover{transform:translateY(-2px)}
+.tool{background:var(--bg);border-radius:14px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-top:8px;box-shadow:var(--shadow)}
+nav button{background:var(--bg);font-weight:600}
+.foot{text-align:center;color:var(--mute);font-size:.85rem;padding:12px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){section{padding:14px;border-radius:14px}.hero{padding:26px 0 12px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tiny .item{align-items:center;padding:8px 2px 26px}
+.tiny .star{top:auto;bottom:2px;right:50%;transform:translateX(50%);width:30px;height:24px;font-size:.9rem}
+html,body{overflow-x:clip}
+code{overflow-wrap:anywhere;word-break:break-word}
+.out,.tool,.stage,.cell,.group{min-width:0;max-width:100%}
+.out{overflow-wrap:anywhere}
+@media(max-width:520px){.lbl{display:none}.top{gap:6px}.logo{width:38px;height:38px}.top .act{padding:10px 12px}}
+:root{--accent:#8b7bff;--accent2:#22d3ee;--grad:linear-gradient(120deg,#c4b5fd,#818cf8 40%,#22d3ee);--glow:0 0 0 1px rgba(139,123,255,.4),0 8px 28px rgba(139,123,255,.2)}
+:root[data-theme="light"]{--accent:#5b4bf5;--accent2:#0891b2;--grad:linear-gradient(120deg,#6d28d9,#2563eb 50%,#0891b2);--glow:0 0 0 1px rgba(91,75,245,.35),0 10px 28px rgba(91,75,245,.16)}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::selection{background:var(--accent);color:var(--on)}
+body{background:radial-gradient(900px 380px at 50% -120px,rgba(124,58,237,.24),transparent 70%),var(--bg)}
+:root[data-theme="light"] body{background:radial-gradient(900px 380px at 50% -120px,rgba(99,102,241,.16),transparent 70%),var(--bg)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.hero{position:relative;padding:56px 0 28px}
+.hero>*{animation:up .55s both}.hero>:nth-child(2){animation-delay:.07s}.hero>:nth-child(3){animation-delay:.14s}.hero>:nth-child(4){animation-delay:.21s}
+.pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent2);margin-right:8px;box-shadow:0 0 8px var(--accent2)}
+.hero h1{font-size:clamp(2.6rem,9vw,4.4rem);padding-bottom:.08em}
+.stat{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.stat b{font-size:1.75rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{box-shadow:0 6px 18px rgba(99,102,241,.45)}
+.act{background:var(--grad);border:0;color:var(--on);transition:filter .15s,transform .15s}
+.act:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.act:active{transform:scale(.97)}
+.chips .act{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+nav:not([hidden]){animation:up .18s}
+nav button:hover{border-color:var(--accent);box-shadow:var(--glow)}
+section{position:relative}
+section::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:1px;background:var(--grad);opacity:.6}
+section>h2{font-size:1.4rem;letter-spacing:-.01em}
+.sico{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:color-mix(in srgb,var(--accent) 14%,var(--bg))}
+h3::before{content:"";display:inline-block;width:14px;height:2px;background:var(--grad);margin-right:8px;vertical-align:middle}
+.item:hover{border-color:var(--accent);box-shadow:var(--glow)}
+.item:active{transform:scale(.98)}
+.star{transition:transform .15s}.star:hover{transform:scale(1.25)}
+.tiny .star:hover{transform:translateX(50%) scale(1.25)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+input[type=range],input[type=checkbox]{accent-color:var(--accent)}
+#toast{background:var(--grad);box-shadow:0 10px 30px rgba(0,0,0,.35);font-weight:600}
+@media(max-width:600px){section::before{left:14px;right:14px}.hero{padding:34px 0 14px}}
+@media(prefers-reduced-motion:reduce){.hero>*,nav{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="pill">Web Page Cheat Sheet</span>
+    <h1>Abhynex Niki</h1>
+    <p>HTML, CSS ani JavaScript che tayar code, tools ani website parts, sagle ek ch thikani. Kontyahi box var tap kara, code copy hoto. ☆ dabun favorite kara.</p>
+    <div class="stats"><div class="stat"><b id="s1">0</b><span>Code snippets</span></div><div class="stat"><b id="s2">0</b><span>Tools</span></div><div class="stat"><b id="s3">0</b><span>Sections</span></div></div>
+  </header>
+  <div class="bar">
+    <div class="top">
+      <div class="logo" aria-hidden="true">AN</div>
+      <button id="mbtn" class="act" type="button" aria-expanded="false" aria-controls="nav">☰<span class="lbl"> Menu</span></button>
+      <input id="q" type="search" placeholder="Shodha: pricing, glass, git, regex..." aria-label="Shodha">
+      <button id="tbtn" class="act" type="button" aria-label="Dark / Light theme badla" title="Dark / Light theme badla">☀️ Light</button>
+    </div>
+    <nav id="nav" aria-label="Sections" hidden></nav>
+  </div>
+  <main id="main"></main>
+  <p id="none" hidden>Kahi sapadle nahi.</p>
+</div>
+<footer class="foot">Abhynex Niki · Web Page Cheat Sheet · Tap kara, copy kara, banva</footer>
+<div id="toast" role="status" hidden></div>
+<script>
+const main=document.getElementById('main'),nav=document.getElementById('nav'),toast=document.getElementById('toast');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let sec,fav=[],favGrid,timer;
+const IC={favs:'★',tools:'🛠️',blocks:'🧱',meta:'🏷️',seo:'🔎',tags:'🔖',attrs:'⚙️',forms:'📝',css:'🎨',css2:'✨',js:'⚡',js2:'🧩',ref:'📚',fonts:'🔤',colors:'🌈',icons:'😀',numbers:'🔢',libs:'📦',live:'🌐'};
+const mbtn=document.getElementById('mbtn'),tbtn=document.getElementById('tbtn'),root=document.documentElement;
+mbtn.onclick=()=>{nav.hidden=!nav.hidden;mbtn.setAttribute('aria-expanded',String(!nav.hidden))};
+function setTheme(t,save){root.dataset.theme=t;tbtn.replaceChildren(t==='light'?'🌙':'☀️',el('span','lbl',t==='light'?' Dark':' Light'));if(save)try{localStorage.setItem('theme',t)}catch(e){}}
+tbtn.onclick=()=>setTheme(root.dataset.theme==='light'?'dark':'light',true);
+setTheme(root.dataset.theme||'dark');
+try{fav=JSON.parse(localStorage.getItem('fav')||'[]')}catch(e){}
+const isFav=c=>fav.some(f=>f[0]===c);
+function toggleFav(c,i){
+  fav=isFav(c)?fav.filter(f=>f[0]!==c):[...fav,[c,i]];
+  try{localStorage.setItem('fav',JSON.stringify(fav))}catch(e){}
+  drawFav();
+}
+function copy(text){
+  clearTimeout(timer);
+  const ok=()=>{toast.textContent='Copy zala ✓';toast.hidden=false;timer=setTimeout(()=>toast.hidden=true,1500)};
+  const fail=()=>{const t=el('textarea');t.value=text;const x=el('button','act','Band kara');x.type='button';x.onclick=()=>toast.hidden=true;
+    toast.replaceChildren('Select karun copy kara:',t,x);toast.hidden=false;t.select();try{if(document.execCommand('copy'))ok()}catch(e){}};
+  navigator.clipboard?navigator.clipboard.writeText(text).then(ok,fail):fail();
+}
+function section(id,title,note){
+  sec=el('section');sec.id=id;sec.append(el('h2','',title));if(note)sec.append(el('p','',note));main.append(sec);
+  const b=el('button','',(IC[id]||'•')+' '+title);b.type='button';b.dataset.sec=id;b.onclick=()=>{nav.hidden=true;mbtn.setAttribute('aria-expanded','false');document.getElementById(id).scrollIntoView({behavior:'smooth'})};nav.append(b);
+}
+function group(title,w){
+  const box=el('div','group');if(title)box.append(el('h3','',title));
+  const g=el('div','grid');if(w)g.style.setProperty('--w',w);if(w==='60px')g.classList.add('tiny');box.append(g);sec.append(box);return g;
+}
+function cell(g,code,info,node){
+  const c=el('div','cell'),b=el('button','item');b.type='button';
+  b.append(...[].concat(node||el('code','',code)));if(info)b.append(el('span','small',info));
+  b.onclick=()=>copy(code);
+  const s=el('button','star',isFav(code)?'★':'☆');s.type='button';s.setAttribute('aria-label','Favorite');s.onclick=()=>toggleFav(code,info);
+  c.append(b,s);c.dataset.code=code;c.dataset.key=(code+' '+info+' '+sec.id).toLowerCase();g.append(c);return c;
+}
+const codes=(g,list)=>list.forEach(([c,i])=>cell(g,c,i));
+/* one "code|meaning" per line; meaning follows the last | */
+const L=(title,text,w)=>{const g=group(title,w||'220px');text.trim().split('\n').forEach(l=>{const k=l.lastIndexOf('|');cell(g,l.slice(0,k),l.slice(k+1))})};
+function drawFav(){
+  if(!favGrid)return;
+  favGrid.replaceChildren();
+  const keep=sec;sec=document.getElementById('favs');
+  fav.forEach(([c,i])=>cell(favGrid,c,i));
+  sec=keep;
+  document.querySelectorAll('.cell').forEach(c=>{const s=c.querySelector('.star');s.textContent=isFav(c.dataset.code)?'★':'☆'});
+  document.getElementById('favnote').hidden=fav.length>0;
+}
+section('favs','★ Favorites','Tumche favorite tiles ithe disatil (ya phone madhe save hotat).');
+favGrid=el('div','grid');favGrid.style.setProperty('--w','220px');sec.append(favGrid);
+const fn=el('p','','Ajun kahi nahi. Kontyahi tile chya ☆ var tap kara.');fn.id='favnote';sec.append(fn);
+
+/* TOOLS */
+section('tools','Coding tools','Sliders halva, code copy kara.');
+const tools=el('div','tools');sec.append(tools);
+const act=(l,f)=>{const b=el('button','act',l);b.type='button';b.onclick=f;return b};
+const card=(t,k,wide)=>{const c=el('div','tool'+(wide?' wide':''));c.dataset.key=(t+' '+k+' tools').toLowerCase();c.append(el('h3','',t));tools.append(c);return c};
+function maker(title,key,fields,draw,tall){
+  const c=card(title,key),st=el('div','stage'+(tall?' tall':'')),fm=el('div','fields'),out=el('code','out'),inp={};
+  const up=()=>{const v={};for(const n in inp)v[n]=inp[n].value;out.textContent=draw(v,st)};
+  fields.forEach(([n,l,t,val,x])=>{const w=el('label','',l);let i;
+    if(t==='select'){i=el('select');x.forEach(o=>i.append(new Option(o,o)))}
+    else{i=el('input');i.type=t;if(x){i.min=x[0];i.max=x[1];if(x[2])i.step=x[2]}}
+    i.value=val;i.oninput=up;inp[n]=i;w.append(i);fm.append(w)});
+  c.append(st,fm,out,act('Copy code',()=>copy(out.textContent)));up();
+}
+const KF={fade:'from{opacity:0}to{opacity:1}',slide:'from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}',zoom:'from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}',bounce:'0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}',spin:'to{transform:rotate(360deg)}',pulse:'50%{transform:scale(1.15)}'};
+maker('Animation maker','animation keyframes easing',[['k','Prakar','select','slide',Object.keys(KF)],['d','Vel (s)','range',1,[0.2,4,0.1]],['e','Easing','select','ease-out',['ease','ease-in','ease-out','ease-in-out','linear','cubic-bezier(.68,-.55,.27,1.55)']],['dl','Delay (s)','range',0,[0,2,0.1]],['n','Vela','select','infinite',['1','2','3','infinite']]],(v,s)=>{
+  const a=`${v.k} ${v.d}s ${v.e} ${v.dl}s ${v.n}`,css='@keyframes '+v.k+' { '+KF[v.k]+' }';
+  const st=el('style','',css),d=el('div','demo');d.style.animation=a;s.replaceChildren(st,d);
+  return '.box {\n  animation: '+a+';\n}\n'+css;
+});
+maker('Glass (glassmorphism) maker','glass blur transparent kaach',[['b','Blur','range',12,[0,30]],['a','Paradarshakta','range',0.12,[0,0.5,0.01]],['l','Border','range',0.25,[0,0.6,0.01]],['r','Gol kone','range',16,[0,40]]],(v,s)=>{
+  const css=`background: rgba(255,255,255,${v.a});\nbackdrop-filter: blur(${v.b}px);\n-webkit-backdrop-filter: blur(${v.b}px);\nborder: 1px solid rgba(255,255,255,${v.l});\nborder-radius: ${v.r}px;`;
+  s.style.background='linear-gradient(135deg,#7c3aed,#ec4899,#22d3ee)';
+  const d=el('div','demo');d.style.cssText=css+'background-color:rgba(255,255,255,'+v.a+');width:140px;height:90px';s.replaceChildren(d);return css;
+},true);
+maker('Border-radius / blob maker','border radius blob gol',[['a','Var dava','range',30,[0,50]],['b','Var ujva','range',70,[0,50]],['c','Khali ujva','range',60,[0,50]],['d','Khali dava','range',40,[0,50]]].map(f=>f[0]==='b'?['b','Var ujva','range',50,[0,50]]:f),(v,s)=>{
+  const css=`border-radius: ${v.a}% ${v.b}% ${v.c}% ${v.d}%;`;const d=el('div','demo');d.style.cssText=css+'width:110px;height:110px';s.replaceChildren(d);return css;
+});
+maker('Transform / Filter maker','transform filter rotate scale blur brightness',[['r','Rotate','range',0,[-180,180]],['sc','Scale','range',1,[0.3,2,0.05]],['bl','Blur','range',0,[0,10,0.5]],['br','Brightness','range',1,[0.3,2,0.05]],['h','Hue','range',0,[0,360]]],(v,s)=>{
+  const css=`transform: rotate(${v.r}deg) scale(${v.sc});\nfilter: blur(${v.bl}px) brightness(${v.br}) hue-rotate(${v.h}deg);`;
+  const d=el('div','demo');d.style.cssText=css;s.replaceChildren(d);return css;
+});
+maker('px ↔ rem converter','px rem em converter',[['p','px','number',24],['b','Base size (px)','number',16]],(v,s)=>{
+  const r=(v.p/v.b).toFixed(4).replace(/\.?0+$/,'');s.textContent=v.p+'px = '+r+'rem';return r+'rem';
+});
+maker('clamp() calculator','clamp fluid responsive font calculator',[['mn','Min px','number',16],['mx','Max px','number',40],['a','Min screen px','number',360],['z','Max screen px','number',1200]],(v,s)=>{
+  const sl=(v.mx-v.mn)/(v.z-v.a),ic=v.mn-sl*v.a;
+  const css=`clamp(${(v.mn/16).toFixed(3)}rem, ${(ic/16).toFixed(3)}rem + ${(sl*100).toFixed(2)}vw, ${(v.mx/16).toFixed(3)}rem)`;
+  s.textContent=css;return 'font-size: '+css+';';
+});
+maker('Emoji favicon generator','favicon emoji icon',[['e','Emoji','text','🔥']],(v,s)=>{
+  s.textContent=v.e;s.style.fontSize='3rem';
+  return '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>'+v.e+'</text></svg>">';
+});
+const b64=card('Image → Base64','image base64 data uri photo');
+const fi=el('input');fi.type='file';fi.accept='image/*';const bt=el('textarea','ta');bt.readOnly=true;
+fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{bt.value=r.result};r.readAsDataURL(f)};
+b64.append(fi,bt,act('Copy',()=>copy(bt.value)));
+const mnc=card('Minifier (HTML/CSS)','minify compress code');
+const mi=el('textarea','ta');mi.placeholder='Ithe code paste kara';const mo=el('textarea','ta');mo.readOnly=true;
+mnc.append(mi,act('Minify',()=>{mo.value=mi.value.replace(/<!--[\s\S]*?-->/g,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/>\s+</g,'><').trim()}),mo,act('Copy',()=>copy(mo.value)),el('p','small','Sadha minifier: script madhe // comment asel tar vaparu naka.'));
+
+/* READY SECTIONS */
+section('blocks','Tayar website parts','Copy karun .html madhe paste kara. Photo che naav badla.');
+const bg=group('','280px');
+const RB=[['Hamburger menu','<button id="mb" aria-label="Menu">☰</button>\n<ul id="mn" hidden><li><a href="#">Home</a></li><li><a href="#">About</a></li></ul>\n<script>mb.onclick=()=>mn.hidden=!mn.hidden<\/script>'],
+['Dark mode (save hoto)','<button id="dk">🌙</button>\n<style>body.dark{background:#000;color:#eee}<\/style>\n<script>\nif(localStorage.dark)document.body.classList.add("dark");\ndk.onclick=()=>localStorage.dark=document.body.classList.toggle("dark")?1:"";\n<\/script>'],
+['Image slider','<div class="sl"><img src="1.jpg" alt=""><img src="2.jpg" alt=""><img src="3.jpg" alt=""></div>\n<style>.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.sl img{flex:0 0 100%;width:100%;scroll-snap-align:center}<\/style>'],
+['Tabs','<button onclick="t(1)">Tab 1</button><button onclick="t(2)">Tab 2</button>\n<div id="p1">Content 1</div><div id="p2" hidden>Content 2</div>\n<script>function t(n){p1.hidden=n!=1;p2.hidden=n!=2}<\/script>'],
+['Accordion','<details><summary>Prashna 1?</summary><p>Uttar 1</p></details>\n<details><summary>Prashna 2?</summary><p>Uttar 2</p></details>'],
+['Counter animation','<h2 id="c">0</h2>\n<script>let n=0;const id=setInterval(()=>{c.textContent=++n;if(n>=500)clearInterval(id)},5)<\/script>'],
+['Typing effect','<h2 id="ty"></h2>\n<script>const s="Namaskar, mi developer aahe";let i=0;setInterval(()=>{if(i<s.length)ty.textContent+=s[i++]},100)<\/script>'],
+['Pricing cards','<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">\n  <div class="card"><h3>Basic</h3><h2>&#8377;99</h2><ul><li>1 Page</li></ul><button>Select</button></div>\n  <div class="card"><h3>Pro</h3><h2>&#8377;299</h2><ul><li>5 Pages</li></ul><button>Select</button></div>\n  <div class="card"><h3>Max</h3><h2>&#8377;599</h2><ul><li>Unlimited</li></ul><button>Select</button></div>\n</div>'],
+['Testimonials','<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">\n  <blockquote>"Khup chhan kaam!"<br><b>- Rahul</b></blockquote>\n  <blockquote>"Vaparayla sope."<br><b>- Sneha</b></blockquote>\n</div>'],
+['Team','<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center">\n  <div><img src="a.jpg" alt="Amit" style="width:100px;border-radius:50%"><h4>Amit</h4><p>Developer</p></div>\n  <div><img src="b.jpg" alt="Neha" style="width:100px;border-radius:50%"><h4>Neha</h4><p>Designer</p></div>\n</div>'],
+['Portfolio grid','<div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">\n  <a href="#"><img src="p1.jpg" alt="Project 1" style="width:100%;border-radius:10px"></a>\n  <a href="#"><img src="p2.jpg" alt="Project 2" style="width:100%;border-radius:10px"></a>\n</div>'],
+['Footer + social links','<footer style="text-align:center;padding:24px;background:#111;color:#fff">\n  <a href="https://github.com/you">GitHub</a> | <a href="https://linkedin.com/in/you">LinkedIn</a> | <a href="https://instagram.com/you">Instagram</a>\n  <p>&copy; 2026 My Website</p>\n</footer>'],
+['Cookie banner','<div id="ck" style="position:fixed;bottom:0;left:0;right:0;padding:16px;background:#111;color:#fff;text-align:center">Ha site cookies vaparte. <button onclick="ck.remove()">OK</button></div>'],
+['Loading spinner','<div class="sp"></div>\n<style>.sp{width:40px;height:40px;border:4px solid #444;border-top-color:#a78bfa;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}<\/style>'],
+['404 page','<!DOCTYPE html>\n<\u0068tml><\u0068ead><meta charset="UTF-8"><title>404<\/title><\/head>\n<\u0062ody style="background:#000;color:#fff;text-align:center;padding-top:20vh;font-family:system-ui">\n  <h1>404</h1><p>Page sapadla nahi.</p><a href="/" style="color:#a78bfa">Home var ja</a>\n<\/body><\/html>']
+];
+RB.forEach(([n,c])=>cell(bg,c,n,el('code','',c)));
+
+/* SEO + PWA */
+section('seo','SEO ani PWA','Share preview, Google ani app-install sathi.');
+L('Meta tags',`
+<meta property="og:url" content="https://example.com/">|Link share cha patta
+<meta property="og:type" content="website">|Page prakar
+<meta name="twitter:title" content="My Website">|X var title
+<meta name="twitter:image" content="https://example.com/photo.jpg">|X var photo
+<meta name="apple-mobile-web-app-capable" content="yes">|iPhone var app sarkhe
+<link rel="alternate" hreflang="mr" href="https://example.com/mr">|Marathi version
+`,'260px');
+const sg=group('Tayar code','280px');
+[['JSON-LD (Google sathi)','<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"Person","name":"Your Name","url":"https://example.com"}\n<\/script>'],
+['manifest.json','{\n  "name": "My App",\n  "short_name": "App",\n  "start_url": "/",\n  "display": "standalone",\n  "background_color": "#000000",\n  "theme_color": "#000000",\n  "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]\n}'],
+['Service worker (sw.js)','self.addEventListener("install", e => self.skipWaiting());\nself.addEventListener("fetch", e =>\n  e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));'],
+['Service worker register','if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");']
+].forEach(([n,c])=>cell(sg,c,n,el('code','',c)));
+
+/* MODERN CSS */
+section('css2','Navin CSS','Aadhunik CSS, easing, cursor ani tricks.');
+L('Modern CSS',`
+@property --x { syntax: '<number>'; inherits: false; initial-value: 0; }|Typed variable
+:is(h1, h2) { }|Anek selector ekdam
+:where(h1, h2) { }|Zero specificity
+.a { .b { } &:hover { } }|CSS nesting
+color-mix(in srgb, red, blue)|Rang mishran
+color: light-dark(#000, #fff)|Light/dark rang
+height: 100dvh;|Mobile var khara screen unchi
+grid-template-columns: subgrid;|Parent grid vaparne
+@view-transition { navigation: auto; }|Page transition
+animation-timeline: scroll();|Scroll var animation
+text-wrap: balance;|Heading sundar todne
+accent-color: #a78bfa;|Checkbox rang
+scrollbar-width: thin;|Patli scrollbar
+inset: 0;|top/right/bottom/left ekdam
+container-type: inline-size;|Container query
+@starting-style { }|Yenyachi animation
+`);
+L('Easing (cubic-bezier)',`
+transition-timing-function: ease;|Sadharan
+transition-timing-function: ease-in-out;|Halu suru, halu shevat
+transition-timing-function: cubic-bezier(.68,-.55,.27,1.55);|Bounce
+transition-timing-function: cubic-bezier(.16,1,.3,1);|Smooth stop
+transition-timing-function: steps(4);|Tappe tappe
+`,'260px');
+const cg=group('Cursor','150px');
+'pointer grab grabbing not-allowed wait help text move zoom-in zoom-out crosshair progress'.split(' ').forEach(c=>cell(cg,'cursor: '+c+';',c));
+const tg=group('Tricks ani reset','280px');
+[['CSS reset','*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}\nimg,video{max-width:100%;display:block}\nbutton,input,textarea{font:inherit}'],
+['Madhye karne 1 (grid)','display: grid;\nplace-items: center;\nmin-height: 100vh;'],
+['Madhye karne 2 (flex)','display: flex;\njustify-content: center;\nalign-items: center;'],
+['Madhye karne 3 (margin)','width: 300px;\nmargin: 0 auto;'],
+['Madhye karne 4 (absolute)','position: absolute;\ntop: 50%; left: 50%;\ntransform: translate(-50%, -50%);'],
+['Madhye karne 5 (text)','text-align: center;'],
+['Sticky footer','body { min-height: 100vh; display: flex; flex-direction: column; }\nmain { flex: 1; }'],
+['Text truncate','white-space: nowrap;\noverflow: hidden;\ntext-overflow: ellipsis;'],
+['Aspect-ratio box','aspect-ratio: 16 / 9;\nwidth: 100%;\nobject-fit: cover;']
+].forEach(([n,c])=>cell(tg,c,n,el('code','',c)));
+L('Responsive breakpoints',`
+@media (min-width: 480px) { }|Motha phone
+@media (min-width: 768px) { }|Tablet
+@media (min-width: 1024px) { }|Laptop
+@media (min-width: 1280px) { }|Motha screen
+@media (prefers-reduced-motion: reduce) { }|Animation kami
+`,'260px');
+
+/* JS */
+section('js2','JavaScript extra','Roj vaparle jaanare JS.');
+L('Array, async ani data',`
+arr.map(x => x * 2)|Pratyek badalne
+arr.filter(x => x > 2)|Nivdne
+arr.reduce((a, b) => a + b, 0)|Bereej
+arr.find(x => x.id === 1)|Pahila sapadto
+arr.sort((a, b) => a - b)|Kram lavne
+arr.includes(3)|Aahe ka
+[...a, ...b]|Array jodne
+const { name } = user;|Object madhun kadhne
+async function f() { const r = await fetch(url); return r.json(); }|async/await
+try { } catch (e) { console.error(e); }|Chuk pakdne
+JSON.stringify(obj)|Object → text
+JSON.parse(text)|Text → object
+`,'260px');
+L('Browser ani format',`
+navigator.clipboard.writeText("text")|Copy karne
+matchMedia("(prefers-color-scheme: dark)").matches|Dark mode aahe ka
+scrollTo({ top: 0, behavior: "smooth" })|Var janyache
+new Date().toLocaleDateString("mr-IN")|Marathi tarikh
+new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(1500)|₹ format
+`,'280px');
+const jg=group('Tayar JS','280px');
+[['Scroll reveal','const io = new IntersectionObserver(es => es.forEach(e => {\n  if (e.isIntersecting) e.target.classList.add("show");\n}));\ndocument.querySelectorAll(".reveal").forEach(x => io.observe(x));'],
+['Debounce','function debounce(fn, ms = 300) {\n  let t;\n  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };\n}'],
+['Form validation','form.addEventListener("submit", e => {\n  if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); }\n});'],
+['Scroll-to-top button','window.addEventListener("scroll", () => {\n  top.hidden = scrollY < 300;\n});\ntop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });']
+].forEach(([n,c])=>cell(jg,c,n,el('code','',c)));
+
+/* REFERENCE */
+section('ref','Regex, Git ani shortcuts','GitHub Pages sathi Git lagte.');
+L('Regex',`
+^|Oli chi suruvat
+$|Oli cha shevat
+.|Konatahi ek akshar
+\\d|Ankh (0-9)
+\\w|Akshar, ankh, _
+\\s|Space
+*|0 kiva jast vela
++|1 kiva jast vela
+?|Aslyas 0 kiva 1 vela
+{3}|Barobar 3 vela
+[abc]|a, b kiva c
+[^abc]|He sodun
+(a|b)|a kiva b
+/^[0-9]{10}$/|10 ankhi phone number
+/^\\S+@\\S+\\.\\S+$/|Sadha email tapasne
+`,'200px');
+L('Git',`
+git init|Navin repo
+git clone URL|Repo download
+git status|Badal pahne
+git add .|Sagle badal nivdne
+git commit -m "message"|Save karne
+git remote add origin URL|GitHub jodne
+git push -u origin main|GitHub var pathvne
+git pull|Navin ghene
+git checkout -b new-branch|Navin branch
+git log --oneline|Itihas
+`,'240px');
+L('Keyboard shortcuts',`
+F12|DevTools ughada
+Ctrl+Shift+M|Mobile view
+Ctrl+U|Page source
+Ctrl+Shift+R|Hard refresh
+Ctrl+/|Comment (editor madhe)
+Alt+Shift+F|Code format (VS Code)
+Ctrl+D|Pudcha same shabd select
+`,'200px');
+L('Accessibility checklist',`
+Text contrast 4.5:1 aahe ka|Text vachayla sope
+Pratyek img la alt aahe|Screen reader sathi
+Pratyek input la label aahe|for="id"
+Focus outline disto|Keyboard vaparnyasathi
+Heading kram h1, h2, h3|Rachana barobar
+Icon buttons la aria-label|Naav
+Sagla Tab key ne chalto|Keyboard test
+`,'240px');
+const em={'Animals':'🐶 🐱 🐭 🐯 🦁 🐘 🦋 🐝 🐢 🐬 🦅 🐍','Food':'🍎 🍌 🍕 🍔 🍟 🍰 ☕ 🍵 🥭 🍛 🥗 🍿','Nature ani flags':'🇮🇳 🚩 🏁 🌸 🌳 🌈 ⚡ 🌙 ☀️ 🌊 ❄️ 🔔'};
+for(const [n,l] of Object.entries(em)){const g=group('Emoji: '+n,'60px');l.split(' ').forEach(e=>{const c=cell(g,e,'',el('span','big',e));c.dataset.key=(e+' '+n+' emoji').toLowerCase()})}
+
+/* ===== ORIGINAL SECTIONS (merged) ===== */
+(function(){
+const addCss=h=>{const l=el('link');l.rel='stylesheet';l.href=h;document.head.append(l)};
+const gf=f=>'https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+'&display=swap';
+const item=(g,c,parts,key)=>{const x=cell(g,c,'',parts);x.dataset.key=(c+' '+x.textContent+' '+(key||'')+' '+sec.id).toLowerCase();return x};
+const pairs=(title,text,wrap,width)=>codes(group(title,width||'170px'),[...text.matchAll(/([^|]+)\|([^;|]*);?/g)].map(([,a,b])=>[wrap?wrap(a):a,b]));
+const tag=t=>'<'+t+'>';
+
+/* Meta */
+section('meta','Meta tags','He sagle <\u0068ead> chya aat lihayche.');
+codes(group('',"260px"),[
+ ['<meta charset="UTF-8">','Emoji ani Marathi akshare nit distat'],
+ ['<meta name="viewport" content="width=device-width, initial-scale=1">','Mobile var page nit baste'],
+ ['<title>My Website<\/title>','Browser tab var disnare naav'],
+ ['<meta name="description" content="Website baddal thodkyat mahiti">','Google search madhe disnari mahiti'],
+ ['<meta name="keywords" content="shop, services, blog">','Mukhya shabd (Google he vaprat nahi)'],
+ ['<meta name="author" content="Your Name">','Page kunache aahe'],
+ ['<meta name="theme-color" content="#6d28d9">','Mobile browser chya var cha rang'],
+ ['<meta name="robots" content="index, follow">','Search engine la page dakhvu det'],
+ ['<meta name="robots" content="noindex">','Page search madhe dakhvu naka'],
+ ['<meta http-equiv="refresh" content="5; url=https://example.com">','5 second nantar dusrya page var'],
+ ['<meta name="twitter:card" content="summary_large_image">','X (Twitter) var motha preview'],
+ ['<link rel="canonical" href="https://example.com/page">','Page cha mukhya patta (SEO)'],
+ ['<link rel="apple-touch-icon" href="icon-180.png">','iPhone home screen icon'],
+ ['<link rel="manifest" href="manifest.json">','Website app sarkhi install karnyasathi'],
+ ['<link rel="preconnect" href="https://fonts.googleapis.com">','Fonts lavkar load hotat'],
+ ['<meta property="og:title" content="My Website">','Link share kelyavar disnare title'],
+ ['<meta property="og:description" content="Website baddal mahiti">','Link preview madhli mahiti'],
+ ['<meta property="og:image" content="https://example.com/photo.jpg">','Link preview madhla photo (tumchi link taka)'],
+ ['<link rel="icon" href="favicon.png">','Tab var chota icon'],
+ ['<link rel="stylesheet" href="style.css">','CSS file jodne'],
+ ['<script src="script.js" defer><\/script>','JavaScript file jodne']
+]);
+codes(group('Purna suruvatiche code','100%'),[[
+`<!DOCTYPE html>
+<\u0068tml lang="en">
+<\u0068ead>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Website<\/title>
+  <link rel="stylesheet" href="style.css">
+<\/head>
+<\u0062ody>
+  <h1>Hello</h1>
+  <script src="script.js"><\/script>
+<\/body>
+<\/html>`,'Navin page ithun suru kara']]);
+
+/* Google Fonts */
+section('fonts','Google Fonts','Tap kelyavar <link> ani CSS doni copy hotat. <link> <\u0068ead> madhe taka, CSS <style> madhe. Sagle fonts fonts.google.com var aahet.');
+const fonts={
+ 'Sadhe (Sans)':['sans-serif',['Poppins','Roboto','Open Sans','Lato','Montserrat','Inter','Nunito','Raleway','Work Sans','Quicksand','Ubuntu','Rubik','DM Sans','Outfit','Kanit','Space Grotesk']],
+ 'Classic (Serif)':['serif',['Playfair Display','Merriweather','Lora','PT Serif','Crimson Text','Libre Baskerville','Cormorant Garamond','Cinzel']],
+ 'Handwriting':['cursive',['Pacifico','Dancing Script','Great Vibes','Caveat','Satisfy','Sacramento','Shadows Into Light','Indie Flower','Permanent Marker']],
+ 'Stylish headings':['sans-serif',['Bebas Neue','Anton','Oswald','Lobster','Orbitron','Press Start 2P','Righteous','Bangers','Monoton','Abril Fatface','Audiowide']],
+ 'Code':['monospace',['Fira Code','JetBrains Mono','Source Code Pro','Space Mono','Roboto Mono','Inconsolata']],
+ 'Marathi':['sans-serif',['Mukta','Hind','Noto Sans Devanagari','Noto Serif Devanagari','Tiro Devanagari Marathi','Baloo 2','Yatra One','Laila','Kalam','Amita','Modak','Rozha One']]
+};
+for(const [name,[fallback,list]] of Object.entries(fonts)){
+  const g=group(name,'170px');
+  list.forEach(f=>{
+    addCss(gf(f));
+    const s=el('span','big',name==='Marathi'?'नमस्कार, स्वागत':'Hello World');s.style.fontFamily=`'${f}',${fallback}`;
+    item(g,`<link rel="stylesheet" href="${gf(f)}">\nfont-family: '${f}', ${fallback};`,[s,el('span','small',f)],name+' font');
+  });
+}
+const sg0=group('Computer madhle fonts (link nako)','170px');
+['Arial','Verdana','Tahoma','Trebuchet MS','Times New Roman','Georgia','Garamond','Courier New','Brush Script MT','serif','sans-serif','monospace','cursive','fantasy','system-ui'].forEach(f=>{
+  const css=f.includes(' ')?`'${f}'`:f,s=el('span','big','Hello World');s.style.fontFamily=css;
+  item(sg0,`font-family: ${css};`,[s,el('span','small',f)],'font');
+});
+
+/* Colours */
+section('colors','Colours','CSS madhli sagli named colours. Tap kelyavar hex code copy hoto.');
+codes(group('Rang lihinyachya paddhati','220px'),[['color: tomato;','Naav'],['color: #ff6347;','Hex'],['color: rgb(255, 99, 71);','RGB'],['color: rgba(255, 99, 71, 0.5);','RGB + transparency'],['color: hsl(9, 100%, 64%);','HSL'],['background-color: #6d28d9;','Background cha rang']]);
+const gr=group('Gradients','200px');
+[['Purple Night','#1e1b4b,#6d28d9'],['Pink Sunset','#db2777,#f59e0b'],['Ocean','#0369a1,#22d3ee'],['Forest','#065f46,#84cc16'],['Neon','#7c3aed,#ec4899'],['Fire','#b91c1c,#fbbf24'],['Cotton Candy','#f9a8d4,#93c5fd'],['Dark','#0f172a,#334155'],['Aurora','#22d3ee,#a855f7,#ec4899']].forEach(([n,c])=>{
+  const css=`linear-gradient(135deg, ${c.split(',').join(', ')})`,s=el('div','sw');s.style.background=css;
+  item(gr,`background: ${css};`,[s,el('span','small',n)],'gradient');
+});
+const names='aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen'.split(' ');
+const ctx=document.createElement('canvas').getContext('2d');
+const cg0=group(`Sagle ${names.length} rang`,'130px');
+names.forEach(n=>{
+  ctx.fillStyle=n;const hex=ctx.fillStyle.toUpperCase(),s=el('div','sw');s.style.background=n;
+  item(cg0,hex,[s,el('code','',n),el('span','small',hex)],'color colour');
+});
+
+/* Icons */
+section('icons','Icons','Emoji sarvat sope: copy karun HTML madhe paste kara.');
+const emoji={'Tech ani AI':'💻 🖥️ 📱 ⌨️ 🖱️ 🌐 🌍 🌏 🚀 ⚙️ 🛠️ 🤖 🧠 📊 📈 ☁️ 🔒 🔑 🐞 💡','Education':'🎓 📚 📖 ✏️ 📝 🏫 🏆 🥇 🎯 📅','Contact':'📧 ✉️ 📞 📍 🔗 💬 🏠 👤 👩‍💻 📸','Sajavat':'✨ ⭐ 🌟 🔥 💜 ❤️ 🎨 🎉 👋 👍 ✅ ❌'};
+for(const [n,list] of Object.entries(emoji)){const g=group(n,'60px');list.split(' ').forEach(e=>item(g,e,[el('span','big',e)],n+' emoji icon'))}
+const sym=group('HTML symbols','110px');
+[['©','&copy;'],['®','&reg;'],['™','&trade;'],['→','&rarr;'],['←','&larr;'],['↑','&uarr;'],['↓','&darr;'],['★','&#9733;'],['☆','&#9734;'],['♥','&hearts;'],['✓','&#10003;'],['✗','&#10007;'],['•','&bull;'],['₹','&#8377;'],['°','&deg;'],['×','&times;'],['÷','&divide;'],['<','&lt;'],['>','&gt;'],['&','&amp;'],['space','&nbsp;']].forEach(([c,code])=>item(sym,code,[el('span','big',c),el('code','',code)],'symbol'));
+const mat=group('Google icons','130px');
+codes(group('Google icons sathi he <\u0068ead> madhe','100%'),[['<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">','Ek vela takaycha']]);
+'home person mail call school code work star favorite search menu close settings download share link location_on calendar_month language computer smartphone smart_toy psychology bar_chart public rocket_launch lightbulb check_circle arrow_forward dark_mode light_mode photo_camera'.split(' ').forEach(n=>item(mat,`<span class="material-symbols-outlined">${n}</span>`,[el('span','material-symbols-outlined',n),el('span','small',n)],'google icon'));
+codes(group('Font Awesome sathi he <\u0068ead> madhe','100%'),[['<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">','Ek vela takaycha']]);
+const fa=group('Font Awesome icons','200px');
+['solid house','solid user','solid envelope','solid phone','solid code','solid laptop-code','solid graduation-cap','solid robot','solid brain','solid chart-column','solid earth-asia','solid star','solid heart','solid download','brands linkedin','brands github','brands instagram','brands youtube','brands whatsapp','brands html5','brands css3-alt','brands js','brands python'].forEach(v=>{
+  const [kind,n]=v.split(' ');codes(fa,[[`<i class="fa-${kind} fa-${n}"></i>`,n]]);
+});
+
+/* Numbers */
+section('numbers','Numbers','Size, jaadi, antar ani list che number.');
+const fs=group('font-size','130px');
+[[12,'Chota'],[14,'Lahan'],[16,'Normal'],[18,'Thoda motha'],[24,'Sub heading'],[32,'Heading'],[48,'Motha heading'],[64,'Hero']].forEach(([n,t])=>{const s=el('span','','Aa');s.style.fontSize=n+'px';s.style.lineHeight=1.2;item(fs,`font-size: ${n}px;`,[s,el('span','small',`${n}px · ${t}`)],'size number')});
+const fw=group('font-weight','130px');
+['Thin','Extra Light','Light','Regular','Medium','Semi Bold','Bold','Extra Bold','Black'].forEach((t,i)=>{const n=(i+1)*100,s=el('span','big','Hello');s.style.fontWeight=n;item(fw,`font-weight: ${n};`,[s,el('span','small',`${n} · ${t}`)],'weight number')});
+codes(group('Units','200px'),[['px','Fixed size'],['rem','Root font chya pramanat (1rem = 16px sadharan)'],['em','Parent font chya pramanat'],['%','Parent chya takkevari'],['vw','Screen width cha 1%'],['vh','Screen height cha 1%']]);
+codes(group('Antar, gol kone ani itar','220px'),[['margin: 16px;','Baherche antar (4, 8, 16, 24, 32)'],['padding: 20px;','Aatle antar'],['gap: 12px;','Don boxes madhle antar'],['border-radius: 12px;','Gol kone'],['border-radius: 50%;','Purna gol'],['line-height: 1.6;','Don olinmadhle antar'],['opacity: 0.7;','Paradarshakta (0 te 1)'],['z-index: 10;','Konta element var disel'],['transition: 0.3s;','Badal halu hone'],['@media (max-width: 768px) { }','Mobile/tablet sathi CSS']]);
+codes(group('List che number','220px'),[['<ol type="1">','1, 2, 3'],['<ol type="A">','A, B, C'],['<ol type="a">','a, b, c'],['<ol type="I">','I, II, III'],['<ol type="i">','i, ii, iii']]);
+
+/* Tags */
+section('tags','HTML tags','HTML che standard tags, vibhagvar.');
+pairs('Page chi rachana','html|Purna page;head|Page chi mahiti;title|Tab che naav;base|Saglya links cha mul patta;link|Baherchi file jodne;meta|Mahiti (metadata);style|CSS lihne;body|Disnara bhag',tag);
+pairs('Page che bhag','header|Var cha bhag;nav|Menu;search|Search cha bhag;main|Mukhya bhag;section|Vibhag;article|Swatantra lekh;aside|Bajucha bhag;footer|Khalcha bhag;h1|Sarvat motha heading;h2|Heading 2;h3|Heading 3;h4|Heading 4;h5|Heading 5;h6|Sarvat chota heading;hgroup|Heading sobat upsheershak;address|Sampark mahiti;div|Samanya box',tag);
+pairs('Text blocks ani lists','p|Paragraph;hr|Aadvi resh;pre|Jasa lihla tasa text;blockquote|Motha suvichar / quote;ol|Number list;ul|Bullet list;menu|Buttons chi list;li|List item;dl|Vyakhya list;dt|Shabd;dd|Shabdacha arth;figure|Photo + caption;figcaption|Photo khalil mahiti',tag);
+pairs('Text madhle tags','a|Link;span|Chota bhag;br|Navin oli;wbr|Oli todnyachi jaga;strong|Mahatvache (bold);b|Bold;em|Jor (italic);i|Italic;u|Underline;s|Kaatlele;mark|Highlight;small|Chote akshar;sub|Khali (H2O);sup|Var (x2);code|Code;kbd|Keyboard key;samp|Program output;var|Variable;abbr|Lahan roop;dfn|Vyakhya;cite|Pustak / kamache naav;q|Chota quote;time|Tarikh / vel;data|Machine value;del|Kadhlela text;ins|Jodlela text;ruby|Uchchar lipi;rt|Uchchar;rp|Ruby che kans;bdi|Vegli disha text;bdo|Disha badalne',tag);
+pairs('Photo, video ani graphics','img|Photo;picture|Screen nusar photo;source|Media file;video|Video;audio|Awaz;track|Subtitles;iframe|Dusre page aat;embed|Baherche content;object|Baherchi file;map|Photo var clickable map;area|Map madhla bhag;canvas|JavaScript drawing;svg|Vector drawing;math|Ganit sutre',tag);
+pairs('Table','table|Table;caption|Table che naav;thead|Table cha var;tbody|Table cha mukhya bhag;tfoot|Table cha khalcha bhag;tr|Row;th|Heading cell;td|Data cell;colgroup|Columns cha gat;col|Column',tag);
+pairs('Form','form|Form;label|Input che naav;input|Input box;textarea|Motha text box;button|Button;select|Dropdown;option|Dropdown paryay;optgroup|Paryayancha gat;selectedcontent|Nivadlela paryay (navin, saglya browser madhe nahi);datalist|Suggestions;fieldset|Fields cha gat;legend|Gataache naav;output|Uttar dakhavne;progress|Progress bar;meter|Mapak',tag);
+pairs('Interactive ani script','details|Ughadnara box;summary|Details che heading;dialog|Popup;script|JavaScript;noscript|JavaScript band asel tar;template|Lapavlela saacha;slot|Web component chi jaga',tag);
+pairs('June tags (vapru naka)','center|CSS text-align vapra;font|CSS font vapra;marquee|CSS animation vapra;big|CSS font-size vapra;frame|iframe vapra',tag);
+codes(group('Comment ani doctype','220px'),[['<!DOCTYPE html>','Pahili oli, HTML5'],['<\!-- tumchi note -->','Comment (page var disat nahi)']]);
+
+section('attrs','Attributes','Tag la jast mahiti denare shabd.');
+pairs('Konatyahi tag var','id|Ekmev naav;class|CSS sathi gat;style|Tithech CSS;title|Hover mahiti;lang|Bhasha (mr, en, hi);dir|Likhanachi disha;hidden|Lapavne;tabindex|Tab key kram;accesskey|Keyboard shortcut;contenteditable|Page var edit;draggable|Odhta yene;spellcheck|Spelling tapasne;translate|Bhashantar karave ka;autofocus|Aapoaap focus;autocapitalize|Capital akshare;autocorrect|Aapoaap durusti;inputmode|Mobile keyboard prakar;enterkeyhint|Enter button che naav;popover|Popup banavne;inert|Nishkriya karne;slot|Web component jaga;is|Custom element;nonce|Security code;writingsuggestions|Likhan suchana;data-id="1"|Swatahchi mahiti;role="button"|Screen reader sathi kaam;aria-label="Menu"|Screen reader sathi naav;itemscope|SEO structured data;itemtype|Data cha prakar;itemprop|Data che naav;itemid|Data cha ID;itemref|Data cha sandarbh',null,'180px');
+pairs('Links ani media','href="page.html"|Link kuthe jail;target="_blank"|Navin tab;rel="noopener"|Navin tab suraksha;download|File download;src="photo.jpg"|File cha patta;alt="Mahiti"|Photo chi mahiti;width="300"|Rundi;height="200"|Unchi;loading="lazy"|Garaj padlyavar load;srcset="a.jpg 1x, b.jpg 2x"|Screen nusar photo;controls|Play buttons;autoplay muted|Aapoaap suru;loop|Parat parat;poster="thumb.jpg"|Video cha cover;defer|Page nantar script;async|Sobat script',null,'200px');
+pairs('Form ani table','action="/save"|Data kuthe pathvaycha;method="post"|Pathvaychi paddhat;name="email"|Field che naav;value="abc"|Kimmat;placeholder="Naav"|Fikat suchana;required|Bharne avashyak;disabled|Band;readonly|Fakt vachne;checked|Aadhich tick;selected|Aadhich nivadlele;multiple|Anek nivad;min="1" max="10"|Kimmati chi maryada;step="5"|Kiti ne vadhel;maxlength="50"|Jastit jast akshare;pattern="[0-9]{10}"|Format tapasne;autocomplete="off"|Aapoaap bharne band;for="email"|Label kontya input che;colspan="2"|Columns jodne;rowspan="2"|Rows jodne',null,'200px');
+
+section('forms','Input types','<input> che sagle 22 prakar.');
+pairs('','text|Text;password|Password;email|Email;number|Number;tel|Phone;url|Website patta;search|Search;date|Tarikh;time|Vel;datetime-local|Tarikh ani vel;month|Mahina;week|Aathavda;color|Rang nivadne;range|Slider;checkbox|Tick box;radio|Ek paryay;file|File upload;hidden|Lapavlela;image|Photo button;button|Button;submit|Pathvne;reset|Parat rikame',t=>`<input type="${t}">`,'200px');
+
+section('css','CSS','Style lihnyasathi: <style> chya aat kiva .css file madhe.');
+pairs('Selectors','* { }|Sagle elements;p { }|Tag;.card { }|Class;#top { }|ID;div p { }|Aatle sagle p;div > p { }|Thet mulga p;h1 + p { }|Lagech nantarcha p;h1 ~ p { }|Nantarche sagle p;a[target="_blank"] { }|Attribute nusar;h1, h2 { }|Anek ekdam',null,'180px');
+pairs('Pseudo classes ani elements',':hover|Mouse var;:focus-visible|Keyboard focus;:active|Click karta;:visited|Pahilele link;:first-child|Pahila;:last-child|Shevatcha;:nth-child(2)|Dusra;:not(.x)|He sodun;:has(img)|Aat photo asel tar;:checked|Tick kelele;:disabled|Band;:root|Page cha mul;::before|Aadhi jodne;::after|Nantar jodne;::placeholder|Placeholder;::selection|Select kelela text;::first-letter|Pahile akshar;::marker|List cha dot');
+pairs('Box ani size','width|Rundi;height|Unchi;max-width|Jastit jast rundi;min-height|Kamit kami unchi;margin|Baherche antar;padding|Aatle antar;border|Border;border-radius|Gol kone;outline|Baherchi resh;box-sizing: border-box|Size madhe padding dharne;overflow: auto|Scroll;aspect-ratio: 16/9|Rundi-unchi praman',null,'200px');
+pairs('Text','color|Rang;font-family|Font;font-size|Aakar;font-weight|Jaadi;font-style|Italic;text-align|Alignment;text-decoration|Underline;text-transform|Capital / small;line-height|Oli antar;letter-spacing|Akshar antar;word-spacing|Shabd antar;text-shadow|Akshar savli;white-space: nowrap|Ek olit;text-overflow: ellipsis|... dakhavne;list-style: none|Dots kadhne');
+pairs('Background ani sajavat','background-color|Maagcha rang;background-image: url("bg.jpg")|Maagcha photo;background-size: cover|Photo purna bharne;background-position: center|Photo madhye;background-repeat: no-repeat|Photo ekdach;box-shadow|Savli;opacity|Paradarshakta;filter: blur(4px)|Dhusar;backdrop-filter: blur(8px)|Maagche dhusar;object-fit: cover|Photo na tanta basavne;cursor: pointer|Hath cursor;visibility: hidden|Lapavne (jaga rahte)',null,'210px');
+pairs('Flexbox','display: flex|Eka olit;flex-direction: column|Ekakhali ek;justify-content: space-between|Aadvya dishet antar;align-items: center|Ubhya dishet madhye;flex-wrap: wrap|Khali yeu dene;flex: 1|Uralele jaga ghene;gap: 16px|Antar;order: 2|Kram badalne',null,'220px');
+pairs('Grid ani position','display: grid|Grid;grid-template-columns: repeat(3, 1fr)|3 columns;grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))|Mobile var aapoaap;grid-column: span 2|2 columns ghene;place-items: center|Purna madhye;position: relative|Swatahchya jagevarun;position: absolute|Parent var thevne;position: fixed|Screen var stir;position: sticky|Scroll var chikatne;top: 0|Var pasun antar;z-index: 10|Konta var;display: none|Gayab',null,'220px');
+pairs('Animation ani transform','transition: all 0.3s|Halu badal;animation: name 2s infinite|Animation;transform: translateY(-10px)|Halavne;transform: scale(1.1)|Motha karne;transform: rotate(45deg)|Firavne;perspective: 800px|3D khol;transform-style: preserve-3d|3D rachana;scroll-behavior: smooth|Smooth scroll;scroll-snap-type: x mandatory|Slider sarkhe',null,'220px');
+pairs('@ rules ani functions','@media (max-width: 768px) { }|Mobile CSS;@media (prefers-color-scheme: dark) { }|Dark mode;@keyframes name { }|Animation che tappe;@font-face { }|Swatahcha font;@import url("a.css");|Dusri CSS;@supports (display: grid) { }|Support tapasne;@container (min-width: 400px) { }|Box nusar CSS;@layer base { }|CSS cha kram;--main: #6d28d9;|CSS variable;var(--main)|Variable vaparne;calc(100% - 40px)|Ganit;clamp(1rem, 4vw, 3rem)|Screen nusar size;radial-gradient(red, blue)|Gol gradient;conic-gradient(red, blue)|Firta gradient',null,'220px');
+codes(group('Tayar effects','280px'),[
+ ['display: flex; justify-content: center; align-items: center;','Box purna madhye'],
+ ['box-shadow: 0 10px 30px rgba(0,0,0,0.3);','Savli'],
+ ['text-shadow: 0 0 20px #a855f7;','Akshar chamakne'],
+ ['background: linear-gradient(90deg, #22d3ee, #ec4899);\n-webkit-background-clip: text;\ncolor: transparent;','Gradient akshare'],
+ ['background: rgba(255,255,255,0.1);\nbackdrop-filter: blur(10px);','Kaachesarkha (glass) box'],
+ ['.card:hover { transform: translateY(-8px); }','Mouse nelyavar var yene'],
+ ['.box { animation: fade 1s; }\n@keyframes fade { from { opacity: 0; } }','Halu halu disne'],
+ ['.icon { animation: float 2s infinite alternate; }\n@keyframes float { to { transform: translateY(-10px); } }','Tarangne'],
+ ['html { scroll-behavior: smooth; }','Smooth scroll']]);
+
+/* Ready website parts (original) -> joins the blocks section */
+const ready=[...RB];
+const OB=[
+['Purna website (ek file)',
+`<!DOCTYPE html>
+<\u0068tml lang="en">
+<\u0068ead>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Website<\/title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, sans-serif; line-height: 1.6; color: #1f2340; }
+  nav { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 14px; background: #1e1b4b; }
+  nav a { color: white; text-decoration: none; }
+  section { padding: 60px 20px; text-align: center; scroll-margin-top: 50px; }
+  .hero { background: linear-gradient(135deg, #6d28d9, #db2777); color: white; padding: 100px 20px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); max-width: 900px; margin: 20px auto 0; }
+  .card { padding: 24px; border-radius: 14px; box-shadow: 0 8px 24px #0002; transition: 0.3s; }
+  .card:hover { transform: translateY(-8px); }
+  form { display: grid; gap: 12px; max-width: 400px; margin: 20px auto 0; }
+  input, textarea, button { font: inherit; padding: 12px; border: 1px solid #ccc; border-radius: 8px; }
+  button { background: #6d28d9; color: white; border: 0; cursor: pointer; }
+  footer { padding: 20px; text-align: center; background: #1e1b4b; color: white; }
+<\/style>
+<\/head>
+<\u0062ody>
+  <nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <section class="hero" id="home"><h1>My Website</h1><p>Tumchi tagline ithe</p></section>
+  <section id="about"><h2>About</h2><p>Tumchyabaddal mahiti.</p></section>
+  <section id="services"><h2>Services</h2>
+    <div class="grid"><div class="card">Service 1</div><div class="card">Service 2</div><div class="card">Service 3</div></div>
+  </section>
+  <section id="contact"><h2>Contact</h2>
+    <form><input placeholder="Naav" required><input type="email" placeholder="Email" required><textarea placeholder="Message"></textarea><button>Send</button></form>
+  </section>
+  <footer>&copy; 2026 My Website</footer>
+<\/body>
+<\/html>`],
+['Navbar',`<nav style="display:flex; justify-content:space-between; padding:16px">
+  <b>Logo</b>
+  <div><a href="#">Home</a> <a href="#">About</a> <a href="#">Contact</a></div>
+</nav>`],
+['Mobile menu button',`<button onclick="document.getElementById('menu').hidden ^= 1">☰</button>
+<ul id="menu" hidden>
+  <li><a href="#">Home</a></li>
+  <li><a href="#">About</a></li>
+</ul>`],
+['Photo gallery',`<div style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+  <img src="1.jpg" alt="Photo 1" style="width:100%">
+  <img src="2.jpg" alt="Photo 2" style="width:100%">
+</div>`],
+['Contact form (formspree.io var email milto)',`<form action="https://formspree.io/f/YOUR_ID" method="post">
+  <input name="name" placeholder="Naav" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <textarea name="message" placeholder="Message"></textarea>
+  <button type="submit">Send</button>
+</form>`],
+['Table',`<table border="1">
+  <tr><th>Naav</th><th>Kimmat</th></tr>
+  <tr><td>Item 1</td><td>&#8377;100</td></tr>
+</table>`],
+['Video, YouTube ani Map',`<video src="video.mp4" controls width="100%"></video>
+<iframe width="100%" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="Video" allowfullscreen></iframe>
+<iframe width="100%" height="300" src="https://www.google.com/maps?q=Pune&output=embed" title="Map"></iframe>`],
+['Dark mode button',`<button onclick="document.body.classList.toggle('dark')">🌙</button>
+<style> body.dark { background: #111; color: #eee; } <\/style>`],
+['FAQ (ughad-band)',`<details>
+  <summary>Prashna?</summary>
+  <p>Uttar ithe.</p>
+</details>`],
+['Popup',`<button onclick="pop.showModal()">Open</button>
+<dialog id="pop">
+  <p>Namaskar!</p>
+  <button onclick="pop.close()">Close</button>
+</dialog>`],
+['Var janyache button',`<a href="#" style="position:fixed; right:20px; bottom:20px; font-size:2rem">⬆️</a>`],
+['WhatsApp button (number badla)',`<a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>`]
+];
+ready.push(...OB);
+OB.forEach(([n,c])=>cell(bg,c,n,el('code','',c)));
+
+section('js','JavaScript','<script> chya aat kiva .js file madhe. Website la jivant banavte.');
+pairs('Mul gosti','let x = 5;|Badalnari value;const y = 10;|Sthir value;function add(a, b) { return a + b; }|Function;if (x > 3) { } else { }|Condition;for (let i = 0; i < 5; i++) { }|Loop;const list = [1, 2, 3];|Array;const user = { name: "A" };|Object;console.log(x);|Console madhe dakhva',null,'230px');
+pairs('Page badalne','document.getElementById("id")|ID ne element;document.querySelector(".class")|Pahila element;document.querySelectorAll("p")|Sagle elements;el.textContent = "Hi";|Text badla;el.innerHTML = "<b>Hi</b>";|HTML badla (user ne lihilela text yat taku naka);el.style.color = "red";|Style badla;el.classList.toggle("dark");|Class chalu / band;document.body.append(document.createElement("div"));|Navin element;el.remove();|Kadhun taka',null,'260px');
+pairs('Events','el.addEventListener("click", () => { });|Click;el.addEventListener("input", () => { });|Type karta;el.addEventListener("submit", e => e.preventDefault());|Form pathavta;el.addEventListener("mouseover", () => { });|Mouse var;document.addEventListener("keydown", e => e.key);|Key dabli;window.addEventListener("scroll", () => { });|Scroll;window.addEventListener("load", () => { });|Page load zale',null,'280px');
+pairs('Upyogi','setTimeout(() => { }, 1000);|1 second nantar;setInterval(() => { }, 1000);|Dar second la;localStorage.setItem("k", "v");|Browser madhe save;localStorage.getItem("k");|Parat ghene;fetch("data.json").then(r => r.json()).then(console.log);|Data aanane;new Date().getFullYear()|Chalu varsha;Math.floor(Math.random() * 10)|0 te 9 random;alert("Hello");|Popup message',null,'260px');
+
+section('libs','Libraries (CDN)','Tayar design ani effects. Code <\u0068ead> madhe kiva <\/body> aadhi taka.');
+codes(group('','100%'),[
+['<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">\n<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"><\/script>','Bootstrap: tayar buttons, grid, menu'],
+['<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>','Tailwind: class madhun design (shiknyasathi)'],
+['<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">\n<h1 class="animate__animated animate__fadeInUp">Hi</h1>','Animate.css: tayar animations'],
+['<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">\n<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"><\/script>\n<script>AOS.init();<\/script>\n<div data-aos="fade-up">Hi</div>','AOS: scroll animation'],
+['<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>','jQuery'],
+['<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"><\/script>','Chart.js: graphs'],
+['<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">\n<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"><\/script>','Swiper: photo slider'],
+['<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"><\/script>','SweetAlert2: sundar popup'],
+['<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"><\/script>','Typed.js: typing effect']
+]);
+
+section('live','Website live karne','Free hosting, sadhane ani tapasni.');
+pairs('GitHub Pages var free live','1. github.com var account banva|Pahili payari;2. Navin public repository banva|Dusri payari;3. index.html upload kara|Mukhya file che naav he ch theva;4. Settings > Pages > Branch: main > Save|Kahi minitat link milte',null,'100%');
+pairs('Free hosting','https://pages.github.com|GitHub Pages;https://www.netlify.com|Netlify;https://vercel.com|Vercel;https://pages.cloudflare.com|Cloudflare Pages',null,'220px');
+pairs('Free sadhane','https://unsplash.com|Photos;https://www.pexels.com|Photos ani videos;https://pixabay.com|Photos;https://undraw.co|Illustrations;https://coolors.co|Colour combinations;https://fonts.google.com|Fonts;https://developer.mozilla.org|MDN: shiknyasathi;https://www.w3schools.com|Sope tutorials;https://validator.w3.org|HTML chuka tapasa;https://pagespeed.web.dev|Speed tapasa;https://formspree.io|Form che message email var',null,'220px');
+pairs('Live karnyapurvi tapasa','Mobile var page nit diste|viewport meta;Pratyek photo la alt aahe|Accessibility;Title ani description aahet|SEO;Sagle links chaltat|Tap karun paha;Photos lahan size che aahet|Speed;Favicon aahe|Tab icon;404.html aahe|Chukichya link sathi;Password / secret key code madhe nahi|Suraksha',null,'240px');
+
+/* Tools (original): live editor + makers, added to the Coding tools section */
+const sample=`<h1>Namaskar!</h1>
+<p id="msg">Khalche button daba.</p>
+<button onclick="document.getElementById('msg').textContent = 'JavaScript chalte!'">Click</button>
+
+<style>
+  body { font-family: system-ui; text-align: center; }
+  button { padding: 10px 24px; border: 0; border-radius: 20px; background: #6d28d9; color: white; }
+<\/style>`;
+const ed=card('Live code editor','editor html css javascript run try',true);
+const area=el('textarea');area.id='editor';area.spellcheck=false;area.setAttribute('autocapitalize','off');area.setAttribute('autocorrect','off');area.setAttribute('aria-label','Tumcha code');
+const view=el('iframe');view.title='Result';view.setAttribute('sandbox','allow-scripts');
+const helper='<script>document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a");const h=a&&a.getAttribute("href");if(h&&h[0]==="#"){e.preventDefault();const t=document.getElementById(h.slice(1));t?t.scrollIntoView():scrollTo(0,0)}})<\/script>';
+const run=()=>{view.srcdoc=area.value+helper;try{localStorage.setItem('code',area.value)}catch(e){}};
+let before=null,wait;
+area.oninput=()=>{clearTimeout(wait);wait=setTimeout(run,400)};
+const load=text=>{before=area.value;area.value=text;run()};
+const insert=text=>{area.setRangeText(text,area.selectionStart,area.selectionEnd,'end');area.focus();run()};
+const chips=el('div','row chips');
+[['h1','<h1>Heading</h1>\n'],['p','<p>Paragraph</p>\n'],['a','<a href="https://example.com">Link</a>\n'],['img','<img src="photo.jpg" alt="Photo" width="200">\n'],['button','<button>Button</button>\n'],['div','<div class="box">\n  Text\n</div>\n'],['ul','<ul>\n  <li>One</li>\n  <li>Two</li>\n</ul>\n'],['input','<input type="text" placeholder="Naav">\n'],['style','<style>\n  body { color: navy; }\n<\/style>\n'],['script','<script>\n  console.log("Hi");\n<\/script>\n']].forEach(([n,t])=>chips.append(act('<'+n+'>',()=>insert(t))));
+const pick=el('select');pick.id='template';pick.setAttribute('aria-label','Template nivda');
+pick.append(new Option('Template nivda...',''),new Option('Sope udaharan','sample'));
+ready.forEach(([n],i)=>pick.append(new Option(n,i)));
+pick.onchange=()=>{if(pick.value!=='')load(pick.value==='sample'?sample:ready[+pick.value][1]);pick.value=''};
+const tb=el('div','row');
+tb.append(pick,act('Copy code',()=>copy(area.value)),act('Download file',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+area.value],{type:'text/html'}));a.download='index.html';document.body.append(a);a.click();a.remove()}),act('Saf kara',()=>load('')),act('Undo',()=>{if(before!==null)load(before)}));
+ed.append(tb,chips,area,el('strong','','Result'),view,el('p','small','Download file dabla ki tumcha code index.html navane save hoto. Photo vaparla asel tar to tyach folder madhe theva.'));
+let saved=null;try{saved=localStorage.getItem('code')}catch(e){}
+area.value=saved||sample;run();
+
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rule=css=>`.container {\n  ${css.replace(/\n/g,'\n  ')}\n}`;
+const boxes=n=>Array.from({length:n},(_,i)=>el('div','block',i+1));
+maker('Button maker','button btn',[['text','Button var shabd','text','Click me'],['bg','Rang','color','#6d28d9'],['fg','Akshar rang','color','#ffffff'],['r','Gol kone','range',30,[0,50]],['fs','Akshar size','range',18,[12,32]],['p','Padding','range',12,[4,30]]],(v,s)=>{
+  const css=`background: ${v.bg}; color: ${v.fg}; border: 0; border-radius: ${v.r}px; font-size: ${v.fs}px; padding: ${v.p}px ${v.p*2}px; cursor: pointer;`;
+  const b=el('button','',v.text);b.type='button';b.style.cssText=css;s.replaceChildren(b);
+  return `<button class="btn">${esc(v.text)}</button>\n\n<style>\n.btn {\n  ${css.replace(/; /g,';\n  ')}\n  transition: 0.3s;\n}\n.btn:hover { transform: translateY(-3px); }\n<\/style>`;
+});
+maker('Gradient maker','gradient background',[['a','Rang 1','color','#22d3ee'],['b','Rang 2','color','#db2777'],['d','Disha','range',135,[0,360]]],(v,s)=>{
+  const g=`linear-gradient(${v.d}deg, ${v.a}, ${v.b})`;s.style.background=g;return `background: ${g};`;
+});
+maker('Shadow maker','shadow savli box',[['x','Aadvi','range',0,[-30,30]],['y','Ubhi','range',10,[-30,30]],['b','Blur','range',30,[0,60]],['s','Pasar','range',0,[-10,20]],['o','Gadadpana','range',0.3,[0,1,0.05]],['c','Rang','color','#000000']],(v,s)=>{
+  const sh=`${v.x}px ${v.y}px ${v.b}px ${v.s}px rgba(${rgb(v.c).join(', ')}, ${v.o})`;
+  const d=el('div','demo');d.style.boxShadow=sh;d.style.background='#fff';s.replaceChildren(d);return `box-shadow: ${sh};`;
+});
+maker('Colour picker','color colour hex rgb hsl rang',[['c','Rang nivda','color','#ff6347']],(v,s)=>{
+  const [r,g,b]=rgb(v.c),[R,G,B]=[r/255,g/255,b/255],hi=Math.max(R,G,B),lo=Math.min(R,G,B),d=hi-lo,L=(hi+lo)/2;
+  const S=d?d/(1-Math.abs(2*L-1)):0;
+  const H=!d?0:hi===R?((G-B)/d)%6:hi===G?(B-R)/d+2:(R-G)/d+4;
+  s.style.background=v.c;
+  return `color: ${v.c};\ncolor: rgb(${r}, ${g}, ${b});\ncolor: hsl(${Math.round((H*60+360)%360)}, ${Math.round(S*100)}%, ${Math.round(L*100)}%);`;
+});
+maker('Flexbox tool','flex flexbox layout',[['d','flex-direction','select','row',['row','column','row-reverse','column-reverse']],['j','justify-content','select','center',['flex-start','center','flex-end','space-between','space-around','space-evenly']],['a','align-items','select','center',['stretch','flex-start','center','flex-end']],['w','flex-wrap','select','wrap',['wrap','nowrap']],['g','gap','range',10,[0,40]]],(v,s)=>{
+  const css=`display: flex;\nflex-direction: ${v.d};\njustify-content: ${v.j};\nalign-items: ${v.a};\nflex-wrap: ${v.w};\ngap: ${v.g}px;`;
+  s.style.cssText=css;s.replaceChildren(...boxes(4));return rule(css);
+},true);
+maker('Grid tool','grid columns layout',[['c','Columns','range',3,[1,6]],['g','gap','range',10,[0,40]]],(v,s)=>{
+  const css=`display: grid;\ngrid-template-columns: repeat(${v.c}, 1fr);\ngap: ${v.g}px;`;
+  s.style.cssText=css;s.replaceChildren(...boxes(6));return rule(css);
+});
+maker('Text style tool','text font akshar',[['f','Font','select','Poppins',Object.values(fonts).flatMap(x=>x[1])],['s','Size','range',32,[12,64]],['w','Jaadi','select','700',['400','700']],['c','Rang','color','#6d28d9'],['sh','Savli blur','range',0,[0,30]]],(v,s)=>{
+  const css=`font-family: '${v.f}', sans-serif;\nfont-size: ${v.s}px;\nfont-weight: ${v.w};\ncolor: ${v.c};\ntext-shadow: 0 0 ${v.sh}px ${v.c};`;
+  const t=el('span','','Hello नमस्कार');t.style.cssText=css;s.replaceChildren(t);
+  return `<link rel="stylesheet" href="${gf(v.f)}">\n\n.title {\n  ${css.replace(/\n/g,'\n  ')}\n}`;
+});
+})();
+
+/* order + search */
+['favs','tools','blocks','meta','seo','tags','attrs','forms','css','css2','js','js2','ref','fonts','colors','icons','numbers','libs','live'].forEach(id=>{main.append(document.getElementById(id));nav.append(nav.querySelector('[data-sec="'+id+'"]'))});
+drawFav();
+document.querySelectorAll('section').forEach(s=>{const h=s.querySelector('h2');h.prepend(el('span','sico',IC[s.id]||'•'))});
+document.getElementById('s1').textContent=document.querySelectorAll('section:not(#favs) .cell').length;
+document.getElementById('s2').textContent=document.querySelectorAll('.tool').length;
+document.getElementById('s3').textContent=nav.children.length;
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{
+  const w=q.value.toLowerCase().split(/\s+/).filter(Boolean),f='.cell:not([hidden]),.tool:not([hidden])';
+  document.querySelectorAll('.cell,.tool').forEach(i=>i.hidden=!w.every(x=>i.dataset.key.includes(x)));
+  document.querySelectorAll('.group').forEach(g=>g.hidden=!g.querySelector('.cell:not([hidden])'));
+  document.querySelectorAll('section').forEach(s=>s.hidden=!s.querySelector(f));
+  document.getElementById('none').hidden=!!document.querySelector(f);
+});
+</script>
+</body>
+</html>
